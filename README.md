@@ -14,6 +14,15 @@ Toronto's subway (TTC) since January 2025, published monthly by the City of Toro
 Data: [TTC Subway Delay Data](https://open.toronto.ca/dataset/ttc-subway-delay-data/), City of Toronto Open Data,
 Open Government Licence - Toronto. **50,682 records, 2025-01-01 to 2026-10-31.**
 
+## Power BI dashboard
+
+![Power BI dashboard](powerbi/dashboard.png)
+
+Built in Power BI Desktop on `output/powerbi/ttc_delays_clean.csv`, loaded from this repo's raw GitHub URL, so it
+picks up each monthly refresh. KPI cards (incidents, delay incidents, share causing a delay, delay hours, average
+delay), delay hours by month, by cause category and by line. Clicking a bar filters the other visuals.
+DAX measures: [`powerbi/measures.dax`](powerbi/measures.dax).
+
 ## Architecture
 
 ```

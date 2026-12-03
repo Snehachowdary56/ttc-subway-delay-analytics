@@ -1,0 +1,6 @@
+-- DAX measures in the Power BI dashboard (table: ttc_delays_clean, loaded from output/powerbi/ttc_delays_clean.csv)
+Incidents = COUNTROWS(ttc_delays_clean)
+Delay Incidents = SUM(ttc_delays_clean[caused_delay])
+Delay Hours = DIVIDE(SUM(ttc_delays_clean[delay_min]), 60)
+Avg Delay (min) = DIVIDE(SUM(ttc_delays_clean[delay_min]), [Delay Incidents])
+Delay Share = DIVIDE([Delay Incidents], [Incidents])
