@@ -1,0 +1,17 @@
+{
+  "fetched_at": "2026-12-03T20:59:47+00:00",
+  "files": [
+    {
+      "file": "ttc_subway_delays_since_2025.csv",
+      "source_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/996cfe8d-fb35-40ce-b569-698d51fc683b/resource/0b6e5c52-e993-46d6-8d74-8602ee224457/download/ttc-subway-delay-data-since-2025.csv",
+      "bytes": 3420249,
+      "last_modified": "2026-11-23T20:02:35.015801"
+    },
+    {
+      "file": "delay_codes.csv",
+      "source_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/996cfe8d-fb35-40ce-b569-698d51fc683b/resource/b2d8f5e0-0997-46b5-8abd-caa685a0290b/download/code-descriptions.csv",
+      "bytes": 5610,
+      "last_modified": "2025-04-07T19:22:45.345293"
+    }
+  ]
+}
