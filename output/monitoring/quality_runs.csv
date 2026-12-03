@@ -1,0 +1,2 @@
+run_at,raw_rows,duplicate_rows_removed,unparseable_timestamps,day_name_mismatches_fixed,negative_or_missing_minutes,long_delays_flagged,delay_exceeds_gap_flagged,line_spellings_raw,line_missing,line_values_clean,location_spellings_raw,location_values_clean,direction_missing_or_invalid,codes_not_in_code_list,distinct_unknown_codes,clean_rows,first_date,last_date,rows_standardized,alerts,status
+2026-12-03T21:01:55+00:00,50682,66,0,63,0,24,804,40,202,7,1280,605,17703,2233,11,50616,2025-01-01,2026-10-31,20138,0,OK
