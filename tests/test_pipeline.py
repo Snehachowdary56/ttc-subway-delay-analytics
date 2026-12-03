@@ -74,3 +74,13 @@ def test_report_tables_add_up():
     t = tables(out)
     assert t["By line"]["delay_minutes"].sum() == out["delay_min"].sum() == 312
     assert t["Monthly"]["incidents"].sum() == 5
+
+
+def test_monitoring_logs_survive_a_run_with_no_alerts(tmp_path):
+    from ttc.pipeline import _append
+    cols = ["run_at", "rule", "severity", "value", "threshold", "message"]
+    p = tmp_path / "alerts.csv"
+    _append(p, [], cols)                       # first run, no alerts: header only
+    _append(p, [], cols)                       # second run must still read the file
+    out = _append(p, [{"run_at": "x", "rule": "freshness", "severity": "critical", "value": 80, "threshold": 75, "message": "m"}], cols)
+    assert list(out.columns) == cols and len(out) == 1

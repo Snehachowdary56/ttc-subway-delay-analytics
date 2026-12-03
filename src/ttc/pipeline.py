@@ -21,8 +21,8 @@ RAW, OUT = Path("data/raw"), Path("output")
 MON = OUT / "monitoring"
 
 
-def _append(path: Path, rows: list[dict]) -> pd.DataFrame:
-    old = pd.read_csv(path) if path.exists() else pd.DataFrame()
+def _append(path: Path, rows: list[dict], columns: list[str] | None = None) -> pd.DataFrame:
+    old = pd.read_csv(path) if path.exists() and path.stat().st_size > 1 else pd.DataFrame(columns=columns)
     new = pd.concat([old, pd.DataFrame(rows)], ignore_index=True) if rows else old
     path.parent.mkdir(parents=True, exist_ok=True)
     new.to_csv(path, index=False)
@@ -40,7 +40,8 @@ def run() -> int:
     alerts = check_run(q, previous)
     runs = _append(runs_path, [{"run_at": run_at, **q, "alerts": len(alerts),
                                 "status": "FAILED" if has_critical(alerts) else "OK"}])
-    all_alerts = _append(MON / "quality_alerts.csv", to_rows(alerts, run_at))
+    all_alerts = _append(MON / "quality_alerts.csv", to_rows(alerts, run_at),
+                         ["run_at", "rule", "severity", "value", "threshold", "message"])
     for a in alerts:
         print(f"[{a.severity}] {a.rule}: {a.message}")
     if has_critical(alerts):
