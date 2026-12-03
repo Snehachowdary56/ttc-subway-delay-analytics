@@ -20,6 +20,6 @@ jobs:
         run: |
           git config user.name "Snehachowdary56"
           git config user.email "snehagunturu@gmail.com"
-          git add data output
+          git add data; [ -d output ] && git add output || true
           git diff --cached --quiet || git commit -m "Monthly data refresh from City of Toronto Open Data"
           git push
